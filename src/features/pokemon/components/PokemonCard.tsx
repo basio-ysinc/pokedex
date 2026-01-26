@@ -3,6 +3,7 @@ import { Card, CardContent } from '@/components/ui/card'
 import { Skeleton } from '@/components/ui/skeleton'
 import { cn } from '@/shared/lib/utils'
 import { PokemonTypeTag } from './PokemonTypeTag'
+import { FavoriteButton } from '@/features/favorites/components/FavoriteButton'
 import type { PokemonDetail } from '../types/pokemon.types'
 
 type PokemonCardProps = {
@@ -16,14 +17,25 @@ export function PokemonCard({ pokemon, className }: PokemonCardProps) {
     pokemon.sprites.front_default
 
   return (
-    <Link to={`/pokemon/${pokemon.id}`}>
-      <Card
-        className={cn(
-          'overflow-hidden transition-all duration-200 hover:shadow-lg hover:-translate-y-1 cursor-pointer',
-          className
-        )}
-      >
-        <CardContent className="p-4">
+    <Card
+      className={cn(
+        'overflow-hidden transition-all duration-200 hover:shadow-lg hover:-translate-y-1',
+        className
+      )}
+    >
+      <CardContent className="p-4">
+        <div className="flex justify-end mb-2">
+          <FavoriteButton
+            pokemon={{
+              id: pokemon.id,
+              name: pokemon.name,
+              imageUrl,
+            }}
+            size="sm"
+          />
+        </div>
+
+        <Link to={`/pokemon/${pokemon.id}`}>
           <div className="aspect-square bg-muted rounded-lg mb-3 flex items-center justify-center">
             {imageUrl ? (
               <img
@@ -50,9 +62,9 @@ export function PokemonCard({ pokemon, className }: PokemonCardProps) {
               <PokemonTypeTag key={t.type.name} type={t.type.name} />
             ))}
           </div>
-        </CardContent>
-      </Card>
-    </Link>
+        </Link>
+      </CardContent>
+    </Card>
   )
 }
 

@@ -1,11 +1,12 @@
 import { useNavigate, useParams } from 'react-router-dom'
+import { ArrowLeft } from 'lucide-react'
 import { Card, CardContent, CardHeader, CardTitle } from '@/components/ui/card'
 import { Button } from '@/components/ui/button'
 import { Skeleton } from '@/components/ui/skeleton'
 import { Progress } from '@/components/ui/progress'
 import { usePokemonDetail } from '../hooks/usePokemonDetail'
 import { PokemonTypeTag } from './PokemonTypeTag'
-import { useFavoriteStatus } from '@/features/favorites/hooks/useFavorites'
+import { FavoriteButton } from '@/features/favorites/components/FavoriteButton'
 import { cn } from '@/shared/lib/utils'
 
 const statNames: Record<string, string> = {
@@ -30,7 +31,6 @@ export function PokemonDetail() {
   const { id } = useParams<{ id: string }>()
   const navigate = useNavigate()
   const { data: pokemon, isLoading, isError, error } = usePokemonDetail(id)
-  const { isFavorite, toggle } = useFavoriteStatus(Number(id))
 
   if (isLoading) {
     return <PokemonDetailSkeleton />
@@ -54,18 +54,11 @@ export function PokemonDetail() {
     pokemon.sprites.other?.['official-artwork']?.front_default ??
     pokemon.sprites.front_default
 
-  const handleToggleFavorite = () => {
-    toggle({
-      id: pokemon.id,
-      name: pokemon.name,
-      imageUrl,
-    })
-  }
-
   return (
     <div className="max-w-4xl mx-auto space-y-6">
       <Button variant="ghost" onClick={() => navigate(-1)}>
-        ← Back
+        <ArrowLeft className="h-4 w-4 mr-2" />
+        Back
       </Button>
 
       <div className="grid md:grid-cols-2 gap-6">
@@ -98,14 +91,14 @@ export function PokemonDetail() {
                   {pokemon.name}
                 </CardTitle>
               </div>
-              <Button
-                variant={isFavorite ? 'default' : 'outline'}
-                size="icon"
-                onClick={handleToggleFavorite}
-                aria-label={isFavorite ? 'Remove from favorites' : 'Add to favorites'}
-              >
-                {isFavorite ? '★' : '☆'}
-              </Button>
+              <FavoriteButton
+                pokemon={{
+                  id: pokemon.id,
+                  name: pokemon.name,
+                  imageUrl,
+                }}
+                size="lg"
+              />
             </div>
           </CardHeader>
           <CardContent className="space-y-6">
