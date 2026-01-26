@@ -1,4 +1,4 @@
-import { createBrowserRouter } from 'react-router-dom'
+import { createBrowserRouter } from "react-router-dom";
 
 // TODO: Step 6 でルーティングを実装
 // - Layout コンポーネントを作成
@@ -6,7 +6,7 @@ import { createBrowserRouter } from 'react-router-dom'
 
 export const router = createBrowserRouter([
   {
-    path: '/',
+    path: "/",
     element: (
       <div className="min-h-screen bg-background">
         <div className="container mx-auto px-4 py-8">
@@ -18,4 +18,4 @@ export const router = createBrowserRouter([
       </div>
     ),
   },
-])
+]);
