@@ -33,36 +33,36 @@ export function PokemonCard({ pokemon, className }: PokemonCardProps) {
             }}
             size="sm"
           />
-
-          <Link to={`/pokemon/${pokemon.id}`}>
-            <div className="aspect-square bg-muted rounded-lg mb-3 flex items-center justify-center">
-              {imageUrl ? (
-                <img
-                  src={imageUrl}
-                  alt={pokemon.name}
-                  className="w-full h-full object-contain p-2"
-                  loading="lazy"
-                />
-              ) : (
-                <div className="text-muted-foreground">No image</div>
-              )}
-            </div>
-
-            <p className="text-xs text-muted-foreground mb-1">
-              #{String(pokemon.id).padStart(3, "0")}
-            </p>
-
-            <h3 className="font-semibold capitalize text-lg mb-2">
-              {pokemon.name}
-            </h3>
-
-            <div className="flex flex-wrap gap-1">
-              {pokemon.types.map((type) => (
-                <PokemonTypeTag key={type.type.name} type={type.type.name} />
-              ))}
-            </div>
-          </Link>
         </div>
+
+        <Link to={`/pokemon/${pokemon.id}`}>
+          <div className="aspect-square bg-muted rounded-lg mb-3 flex items-center justify-center">
+            {imageUrl ? (
+              <img
+                src={imageUrl}
+                alt={pokemon.name}
+                className="w-full h-full object-contain p-2"
+                loading="lazy"
+              />
+            ) : (
+              <div className="text-muted-foreground">No image</div>
+            )}
+          </div>
+
+          <p className="text-xs text-muted-foreground mb-1">
+            #{String(pokemon.id).padStart(3, "0")}
+          </p>
+
+          <h3 className="font-semibold capitalize text-lg mb-2">
+            {pokemon.name}
+          </h3>
+
+          <div className="flex flex-wrap gap-1">
+            {pokemon.types.map((type) => (
+              <PokemonTypeTag key={type.type.name} type={type.type.name} />
+            ))}
+          </div>
+        </Link>
       </CardContent>
     </Card>
   );
