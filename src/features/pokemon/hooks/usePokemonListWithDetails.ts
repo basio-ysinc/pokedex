@@ -39,6 +39,6 @@ export function usePokemonListWithDetails(page: number = 1) {
     error: listQuery.error ?? detailQueries.find((q) => q.error)?.error,
     totalCount,
     totalPages,
-    currentPages: page,
+    currentPage: page,
   };
 }
