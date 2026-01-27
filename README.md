@@ -8,7 +8,7 @@
 
 ## 📸 Screenshots
 
-<!-- TODO: スクリーンショットを追加 -->
+![Pokedex Screenshot](./docs/screenshot.png)
 
 ## ✨ Features
 
