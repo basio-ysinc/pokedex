@@ -154,42 +154,40 @@ export function PokemonDetail() {
 
       {/* Stats Card */}
       <Card>
-        <Card>
-          <CardHeader>
-            <CardTitle>Base Stats</CardTitle>
-          </CardHeader>
-          <CardContent>
-            <div className="space-y-4">
-              {pokemon.stats.map((stat) => (
-                <div key={stat.stat.name} className="space-y-1">
-                  <div className="flex justify-between text-sm">
-                    <span className="font-medium">
-                      {statNames[stat.stat.name] || stat.stat.name}
-                    </span>
-                    <span className="text-muted-foreground">
-                      {stat.base_stat}
-                    </span>
-                  </div>
-                  <Progress
-                    value={(stat.base_stat / 255) * 100}
-                    className="h-2"
-                    indicatorClassName={
-                      statColors[stat.stat.name] ?? "bg-primary"
-                    }
-                  />
-                </div>
-              ))}
-              <div className="pt-2 border-t">
-                <div className="flex justify-between text-sm font-medium">
-                  <span>Total</span>
-                  <span>
-                    {pokemon.stats.reduce((sum, s) => sum + s.base_stat, 0)}
+        <CardHeader>
+          <CardTitle>Base Stats</CardTitle>
+        </CardHeader>
+        <CardContent>
+          <div className="space-y-4">
+            {pokemon.stats.map((stat) => (
+              <div key={stat.stat.name} className="space-y-1">
+                <div className="flex justify-between text-sm">
+                  <span className="font-medium">
+                    {statNames[stat.stat.name] || stat.stat.name}
+                  </span>
+                  <span className="text-muted-foreground">
+                    {stat.base_stat}
                   </span>
                 </div>
+                <Progress
+                  value={(stat.base_stat / 255) * 100}
+                  className="h-2"
+                  indicatorClassName={
+                    statColors[stat.stat.name] ?? "bg-primary"
+                  }
+                />
+              </div>
+            ))}
+            <div className="pt-2 border-t">
+              <div className="flex justify-between text-sm font-medium">
+                <span>Total</span>
+                <span>
+                  {pokemon.stats.reduce((sum, s) => sum + s.base_stat, 0)}
+                </span>
               </div>
             </div>
-          </CardContent>
-        </Card>
+          </div>
+        </CardContent>
       </Card>
     </div>
   );
