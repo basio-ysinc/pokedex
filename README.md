@@ -1,73 +1,83 @@
-# React + TypeScript + Vite
+# Pokedex 🎮
 
-This template provides a minimal setup to get React working in Vite with HMR and some ESLint rules.
+ポケモン図鑑アプリ - モダンなReact技術スタックの学習プロジェクト
 
-Currently, two official plugins are available:
+## 🌐 Demo
 
-- [@vitejs/plugin-react](https://github.com/vitejs/vite-plugin-react/blob/main/packages/plugin-react) uses [Babel](https://babeljs.io/) (or [oxc](https://oxc.rs) when used in [rolldown-vite](https://vite.dev/guide/rolldown)) for Fast Refresh
-- [@vitejs/plugin-react-swc](https://github.com/vitejs/vite-plugin-react/blob/main/packages/plugin-react-swc) uses [SWC](https://swc.rs/) for Fast Refresh
+**https://basio-ysinc.github.io/pokedex/**
 
-## React Compiler
+## 📸 Screenshots
 
-The React Compiler is not enabled on this template because of its impact on dev & build performances. To add it, see [this documentation](https://react.dev/learn/react-compiler/installation).
+<!-- TODO: スクリーンショットを追加 -->
 
-## Expanding the ESLint configuration
+## ✨ Features
 
-If you are developing a production application, we recommend updating the configuration to enable type-aware lint rules:
+- 🔍 ポケモン一覧表示（ページネーション付き）
+- 📖 ポケモン詳細ページ（ステータス、タイプ、特性など）
+- ❤️ お気に入り機能（ローカルストレージに永続化）
+- 📱 レスポンシブデザイン
 
-```js
-export default defineConfig([
-  globalIgnores(["dist"]),
-  {
-    files: ["**/*.{ts,tsx}"],
-    extends: [
-      // Other configs...
+## 🛠️ Tech Stack
 
-      // Remove tseslint.configs.recommended and replace with this
-      tseslint.configs.recommendedTypeChecked,
-      // Alternatively, use this for stricter rules
-      tseslint.configs.strictTypeChecked,
-      // Optionally, add this for stylistic rules
-      tseslint.configs.stylisticTypeChecked,
+| カテゴリ | 技術 |
+|---------|------|
+| フレームワーク | React 19 + TypeScript |
+| ビルドツール | Vite |
+| サーバー状態管理 | TanStack Query v5 |
+| クライアント状態管理 | Zustand |
+| ルーティング | React Router v7 |
+| スタイリング | Tailwind CSS v4 + shadcn/ui |
+| API | [PokéAPI](https://pokeapi.co/) |
 
-      // Other configs...
-    ],
-    languageOptions: {
-      parserOptions: {
-        project: ["./tsconfig.node.json", "./tsconfig.app.json"],
-        tsconfigRootDir: import.meta.dirname,
-      },
-      // other options...
-    },
-  },
-]);
+## 🏗️ Architecture
+
+Feature-based アーキテクチャを採用：
+
+```
+src/
+├── app/              # アプリケーション層（ルート、プロバイダー）
+│   └── pages/        # ページコンポーネント
+├── features/         # 機能モジュール
+│   ├── pokemon/      # ポケモン関連
+│   │   ├── api/      # API呼び出し
+│   │   ├── components/
+│   │   ├── hooks/    # カスタムフック
+│   │   └── types/
+│   └── favorites/    # お気に入り関連
+│       ├── components/
+│       ├── hooks/
+│       ├── store/    # Zustand store
+│       └── types/
+├── shared/           # 共通コンポーネント・ユーティリティ
+└── components/       # shadcn/ui コンポーネント
 ```
 
-You can also install [eslint-plugin-react-x](https://github.com/Rel1cx/eslint-react/tree/main/packages/plugins/eslint-plugin-react-x) and [eslint-plugin-react-dom](https://github.com/Rel1cx/eslint-react/tree/main/packages/plugins/eslint-plugin-react-dom) for React-specific lint rules:
+## 🎯 Learning Goals
 
-```js
-// eslint.config.js
-import reactX from "eslint-plugin-react-x";
-import reactDom from "eslint-plugin-react-dom";
+このプロジェクトで習得した技術：
 
-export default defineConfig([
-  globalIgnores(["dist"]),
-  {
-    files: ["**/*.{ts,tsx}"],
-    extends: [
-      // Other configs...
-      // Enable lint rules for React
-      reactX.configs["recommended-typescript"],
-      // Enable lint rules for React DOM
-      reactDom.configs.recommended,
-    ],
-    languageOptions: {
-      parserOptions: {
-        project: ["./tsconfig.node.json", "./tsconfig.app.json"],
-        tsconfigRootDir: import.meta.dirname,
-      },
-      // other options...
-    },
-  },
-]);
+- **TanStack Query**: サーバー状態管理、キャッシュ戦略、楽観的更新
+- **Zustand**: シンプルで軽量なクライアント状態管理
+- **React Router v7**: 最新のルーティングパターン
+- **TypeScript**: 厳格な型付けによる開発体験向上
+- **Tailwind CSS + shadcn/ui**: 効率的なUIコンポーネント開発
+
+## 🚀 Getting Started
+
+```bash
+# インストール
+npm install
+
+# 開発サーバー起動
+npm run dev
+
+# ビルド
+npm run build
+
+# プレビュー
+npm run preview
 ```
+
+## 📝 License
+
+MIT
