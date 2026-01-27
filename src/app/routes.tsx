@@ -2,6 +2,7 @@ import { Layout } from "@/shared/components/Layout";
 import { createBrowserRouter } from "react-router-dom";
 import { DetailPage } from "./pages/DetailPage";
 import { HomePage } from "./pages/HomePage";
+import { FavoritesPage } from "./pages/FavoritesPage";
 
 export const router = createBrowserRouter([
   {
@@ -15,6 +16,10 @@ export const router = createBrowserRouter([
       {
         path: "/pokemon/:id",
         element: <DetailPage />,
+      },
+      {
+        path: "/favorites",
+        element: <FavoritesPage />,
       },
     ],
   },
